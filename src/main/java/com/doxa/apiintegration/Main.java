@@ -82,6 +82,7 @@ public class Main {
 
         String apiUrl = "https://jsonplaceholder.typicode.com/users";
 
+
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(apiUrl))
@@ -94,7 +95,9 @@ public class Main {
             if (response.statusCode() == 200) {
                 ObjectMapper mapper = new ObjectMapper();
                 users = mapper.readValue(response.body(), User[].class);
-
+            }
+            else {
+                System.out.println("Request failed: " +response.statusCode());
             }
             if(users==null || users.length==0){
                 System.out.println("No Data Found, please try again");
@@ -111,11 +114,6 @@ public class Main {
     }
 
     public static void printUsers() {
-
-       /* if (users == null){
-           System.out.println("Users not loaded");
-           return;
-       }*/
 
         for (User user : users) {
             toPrint(user);
