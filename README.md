@@ -1,4 +1,4 @@
-# API Integration Lab
+# JAVA API Integration Lab
 
 A Java project demonstrating how I consume external REST APIs, parse JSON responses, and handle integration-related errors.
 
